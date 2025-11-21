@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<!-- Llamar variables de una Lista -->
+<h1 style="color: blue;">Call Variables from Array</h1>
+{% for fruit in fruits %}
+  <h3>{{ fruit }}</h3>
+{% endfor %}
+
+
+<!-- Crear una nueva variable directamente en el Template -->
+<h1 style="color: blue;">Create Variables in Template a New Fruit</h1>
+{% with new_fruit="Orange" %}
+<h3>New Fruit: {{ new_fruit }}</h3>
+{% endwith %}
+
+
+<!-- Llamar variables desde el Modelo members -->
+<h1 style="color: blue;">Call Variables from Model members</h1>
+<ul>
+  {% for miembro in miembros %}
+    <li>{{ miembro.firstname }}</li>
+  {% endfor %}
+</ul>
+
+<!-- Etiquetas de Django -->
+<h1 style="color: blue;">Django Tags</h1>
+
+<h2>Lorem Ipsum</h2>
+{% lorem 5 p%}
+
+{% csrf_token %}
+
+<h2>Fecha Actual</h2>
+<h2>{% now "Y-m-d" %}</h2>
+
+
+<!-- Sentencia IF -->
+<h1 style="color: blue;">If Statement</h1>
+
+
+  {% for miembro in miembros %}
+    {% if miembro.firstname == "Felipe" %}
+        <h1>Hello Admin{{miembro.firstname}}</h1>
+    {% else%}
+        <h1>Usuario no identificado</h1>
+    {% endif %}
+  {% endfor %}
+
+
+
+
+</body>
+</html>

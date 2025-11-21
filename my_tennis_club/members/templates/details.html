@@ -1,0 +1,18 @@
+{% extends "master.html" %}
+
+{% block title %}
+  Details about {{ miembro.firstname }} {{ miembro.lastname }}
+{% endblock %}
+
+
+{% block content %}
+  <p><a href="/">HOME</a></p>
+  
+  <h1>{{ miembro.firstname }} {{ miembro.lastname }}</h1>
+  
+  <p>Phone {{ miembro.phone }}</p>
+  <p>Member since: {{ miembro.joined_date }}</p>
+  
+  <p>Back to <a href="/members">Members</a></p>
+  
+{% endblock %}
