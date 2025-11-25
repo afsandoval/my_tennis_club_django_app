@@ -1,5 +1,9 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
+  <head>
+    <link rel="stylesheet" href="{% static 'myglobal.css' %}">
+  </head>
 <body>
 
 <!-- Llamar variables de una Lista -->
@@ -39,7 +43,7 @@
 <!-- Sentencia IF -->
 <h1 style="color: blue;">If Statement</h1>
 
-
+{% comment "Esta seccion es para pruebas"%}
   {% for miembro in miembros %}
     {% if miembro.firstname == "Felipe" %}
         <h1>Hello Admin{{miembro.firstname}}</h1>
@@ -48,7 +52,30 @@
     {% endif %}
   {% endfor %}
 
+{% endcomment%}
 
+{% include 'black_friday.html' %} 
+
+
+<center><h1>Query Sets</h1></center>
+
+<h2>Return Specific Columns by Firstname</h2>
+  {% for x in column_firstname %}
+    <li>{{ x }}</li>
+  {% endfor %}
+
+  <h2>Return Specific Rows</h2>
+  {% for x in records_andres %}
+    <li>{{ x }}</li>
+  {% endfor %}
+
+  <h2>Filter with AND</h2>
+  {% for x in record_AND_andres_sandoval %}
+    <p>Nombre:{{x.firstname}}</p>
+    <p>Apellido:{{x.lastname}}</p>
+  {% endfor %}
+
+<img src="{% static 'members/pipe.png' %}" alt="Foto de Pipe">
 
 
 </body>

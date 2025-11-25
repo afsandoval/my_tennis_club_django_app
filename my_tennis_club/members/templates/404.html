@@ -1,3 +1,4 @@
+{% load static %}
 {% extends "master.html" %}
 
 {% block title %}
@@ -7,6 +8,6 @@
 {% block content %}
     <h1>Oops! Página no encontrada</h1>
     <p>Parece que has llegado a una página que no existe.</p>
-    <img src="../404.png" alt="imagen error 404">
+    <img src="{% static 'members/404.jpg' %}" alt="imagen error 404">
     <p><a href="/">Volver a la página de inicio</a></p>
 {% endblock %}
